@@ -149,7 +149,7 @@ if __name__ == "__main__":
   parser.add_argument('--enable-wandb', action='store_true')
   parser.add_argument('--enable-mixed-precision', action='store_true')
   parser.add_argument('--deterministic-training', action='store_true')
-    parser.add_argument('--seed', default=42, type=int)
+  parser.add_argument('--seed', default=42, type=int)
   args = parser.parse_args()
   epochs = args.epochs
   tokenizer_path = args.tokenizer_path
@@ -157,7 +157,8 @@ if __name__ == "__main__":
   enable_wandb = args.enable_wandb
   enable_mixed_precision = args.enable_mixed_precision
   deterministic_training = args.deterministic_training
-    seed = args.seed
+  seed = args.seed
+  if deterministic_training:  
     set_seed(seed)
   train_end = config['train_end']
   val_end = config['val_end']
