@@ -55,7 +55,7 @@ def prepare_dataset_loader(dataset_paths, tokenizer, train_end, val_end, block_s
   train_dataset = LanguageModelingDataset(training_set_tensors, block_size)
   val_dataset = LanguageModelingDataset(val_set_tensors, block_size)
   test_dataset = LanguageModelingDataset(test_set_tensors, block_size)
-    generator = torch.Generator().manual_seed(seed) if seed is not None else None
+   generator = torch.Generator().manual_seed(seed) if seed is not None else None
     worker_init_fn = _seed_worker if (seed is not None and num_workers > 0) else None
 
   train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, num_workers=num_workers, worker_init_fn=worker_init_fn, generator=generator)
