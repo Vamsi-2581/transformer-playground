@@ -1,5 +1,6 @@
 import math
 import random
+import numpy as np
 import torch
 import torch.nn as nn
 
@@ -66,6 +67,7 @@ def test_deterministic_seeding():
   set_seed(42)
   py_rand_1 = random.random()
   torch_rand_1 = torch.rand(4)
+  np_rand_1 = np.random.rand(4)
   gen_1 = torch.Generator().manual_seed(42)
   loader_1 = DataLoader(dataset, batch_size=4, shuffle=True, generator=gen_1)
   batches_1 = [batch[0] for batch in loader_1]
@@ -73,10 +75,12 @@ def test_deterministic_seeding():
   set_seed(42)
   py_rand_2 = random.random()
   torch_rand_2 = torch.rand(4)
+  np_rand_2 = np.random.rand(4)
   gen_2 = torch.Generator().manual_seed(42)
   loader_2 = DataLoader(dataset, batch_size=4, shuffle=True, generator=gen_2)
   batches_2 = [batch[0] for batch in loader_2]
   
   assert py_rand_1 == py_rand_2
   assert torch.equal(torch_rand_1, torch_rand_2)
+  assert np.allclose(np_rand_1, np_rand_2)
   assert all(torch.equal(b1, b2) for b1, b2 in zip(batches_1, batches_2))
