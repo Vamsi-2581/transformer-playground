@@ -148,7 +148,7 @@ if __name__ == "__main__":
   parser.add_argument('--dataset-paths', nargs='+', type=str)
   parser.add_argument('--enable-wandb', action='store_true')
   parser.add_argument('--enable-mixed-precision', action='store_true')
-  parser.add_argument('--deterministic-training', action='store_true')
+  parser.add_argument('--enable-deterministic-training', action='store_true')
   parser.add_argument('--seed', default=42, type=int)
   args = parser.parse_args()
   epochs = args.epochs
@@ -156,9 +156,9 @@ if __name__ == "__main__":
   dataset_paths = args.dataset_paths
   enable_wandb = args.enable_wandb
   enable_mixed_precision = args.enable_mixed_precision
-  deterministic_training = args.deterministic_training
+  enable_deterministic_training = args.enable_deterministic_training
   seed = args.seed
-  if deterministic_training:  
+  if enable_deterministic_training:  
     set_seed(seed)
   train_end = config['train_end']
   val_end = config['val_end']
