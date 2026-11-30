@@ -3,9 +3,9 @@ import random
 import torch
 
 try:
-    import numpy as np
+  import numpy as np
 except ImportError:
-    np = None
+  np = None
 
 
 def set_seed(seed: int) -> None:
