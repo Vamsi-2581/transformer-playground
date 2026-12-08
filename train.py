@@ -157,9 +157,11 @@ if __name__ == "__main__":
   enable_wandb = args.enable_wandb
   enable_mixed_precision = args.enable_mixed_precision
   enable_deterministic_training = args.enable_deterministic_training
-  seed = args.seed
-  if enable_deterministic_training:  
+  if enable_deterministic_training: 
+     seed = args.seed    
     set_seed(seed)
+else:
+  seed = None
   train_end = config['train_end']
   val_end = config['val_end']
 
